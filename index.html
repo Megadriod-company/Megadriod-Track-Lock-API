@@ -163,7 +163,7 @@
         <div class="p-6 flex items-center justify-between border-b border-white/10">
             <div class="flex items-center gap-4">
                 <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center p-1 border border-brand-safe/30 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
-                    <img src="logo.png" alt="Megadriod Logo"
+                    <img src="logo.png" alt="Megadriod Logo" class="max-w-full max-h-full object-contain" onerror="this.src='https://placehold.co/100x100/002366/ffffff?text=M'">
                 </div>
                 <div>
                     <h1 class="font-bold text-lg tracking-wider text-white">MEGADRIOD</h1>
@@ -511,9 +511,9 @@
                     <div class="mb-8">
                         <label class="block text-xs font-bold tracking-widest mb-3 text-white/80 uppercase">SELECT ACTIVE THREAT PROFILE</label>
                         <div class="flex flex-col sm:flex-row gap-2 p-1 bg-black/40 rounded-xl border border-white/10 w-full md:w-fit">
-                            <button onclick="getPanicShield('general')" id="btn-threat-general" class="threat-btn px-6 py-2 rounded-lg text-sm font-bold bg-white/10 text-white transition-all">General Attack</button>
-                            <button onclick="getPanicShield('ai_clone')" id="btn-threat-ai" class="threat-btn px-6 py-2 rounded-lg text-sm font-bold text-white/50 hover:text-white transition-all">AI Clone Panic</button>
-                            <button onclick="getPanicShield('arrest_scam')" id="btn-threat-arrest" class="threat-btn px-6 py-2 rounded-lg text-sm font-bold text-white/50 hover:text-white transition-all">Fake Arrest</button>
+                            <button onclick="getPanicShield('general')" id="btn-threat-general" class="threat-btn px-6 py-2 rounded-lg text-sm font-bold bg-white/10 text-white transition-all w-full text-center">General Attack</button>
+                            <button onclick="getPanicShield('ai_clone')" id="btn-threat-ai" class="threat-btn px-6 py-2 rounded-lg text-sm font-bold text-white/50 hover:text-white transition-all w-full text-center">AI Clone Panic</button>
+                            <button onclick="getPanicShield('arrest_scam')" id="btn-threat-arrest" class="threat-btn px-6 py-2 rounded-lg text-sm font-bold text-white/50 hover:text-white transition-all w-full text-center">Fake Arrest</button>
                         </div>
                     </div>
 
@@ -534,11 +534,8 @@
     </main>
 
     <script>
-        // Dynamically configures the API route for Local vs Render deployments
-        const API_BASE = (window.location.protocol === 'file:' || window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') 
-            ? 'http://127.0.0.1:8000/api/v1/defense' 
-            : window.location.origin + '/api/v1/defense';
-        
+        // API Configuration (Sunday Backend)
+        const API_BASE = window.location.origin + '/api/v1/defense';
         let SESSION_ID = '';
 
         // Generate UUID
@@ -591,7 +588,7 @@
             // Auto-close mobile menu when a tab is selected
             if (window.innerWidth < 768) {
                 const sidebar = document.getElementById('mobile-sidebar');
-                if (!sidebar.classList.contains('-translate-x-full')) {
+                if (sidebar && !sidebar.classList.contains('-translate-x-full')) {
                     toggleMobileMenu();
                 }
             }

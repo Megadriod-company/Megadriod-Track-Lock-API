@@ -155,20 +155,28 @@
 </head>
 
 <body class="h-screen flex overflow-hidden font-sans antialiased grid-bg">
+    <!-- Mobile overlay backdrop (hidden by default) -->
+    <div id="mobile-overlay" onclick="toggleMobileMenu()" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden md:hidden transition-opacity"></div>
 
-    <aside class="w-72 glass-panel flex flex-col z-10 border-r border-white/10 h-full relative">
+    <aside id="mobile-sidebar" class="w-72 glass-panel flex flex-col z-50 border-r border-white/10 h-full fixed md:relative transform -translate-x-full md:translate-x-0 transition-transform duration-300 left-0 top-0 bg-[#001030] md:bg-transparent shadow-[20px_0_50px_rgba(0,0,0,0.5)] md:shadow-none">
         <!-- Logo Header -->
-        <div class="p-6 flex items-center gap-4 border-b border-white/10">
-            <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center p-1 border border-brand-safe/30 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
-                <img src="logo.png" alt="Megadriod Logo" class="max-w-full max-h-full object-contain" onerror="this.src='https://placehold.co/100x100/002366/ffffff?text=M'">
-            </div>
-            <div>
-                <h1 class="font-bold text-lg tracking-wider text-white">MEGADRIOD</h1>
-                <div class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-brand-safe animate-pulse"></span>
-                    <p class="text-[10px] uppercase tracking-widest text-brand-safe">Track & Lock API</p>
+        <div class="p-6 flex items-center justify-between border-b border-white/10">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center p-1 border border-brand-safe/30 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+                    <img src="logo.png" alt="Megadriod Logo"
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg tracking-wider text-white">MEGADRIOD</h1>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-brand-safe animate-pulse"></span>
+                        <p class="text-[10px] uppercase tracking-widest text-brand-safe">Track & Lock API</p>
+                    </div>
                 </div>
             </div>
+            <!-- Mobile Close Button -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-white/50 hover:text-white p-2">
+                <i class="fas fa-times text-xl"></i>
+            </button>
         </div>
 
         <!-- Navigation -->
@@ -235,18 +243,31 @@
         </div>
     </aside>
 
-    <main class="flex-1 relative overflow-y-auto custom-scrollbar">
+    <main class="flex-1 relative overflow-y-auto custom-scrollbar flex flex-col">
+        <!-- Mobile Header (Visible only on small screens) -->
+        <div class="md:hidden flex items-center justify-between p-4 border-b border-white/10 bg-black/60 backdrop-blur-xl sticky top-0 z-30">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center p-1 border border-brand-safe/30 shadow-[0_0_10px_rgba(16,185,129,0.2)]">
+                    <img src="logo.png" alt="Logo" class="max-w-full max-h-full object-contain" onerror="this.src='https://placehold.co/100x100/002366/ffffff?text=M'">
+                </div>
+                <h1 class="font-bold text-sm tracking-wider text-white">MEGADRIOD</h1>
+            </div>
+            <button onclick="toggleMobileMenu()" class="text-white hover:text-brand-safe p-2 transition-colors">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+
         <!-- Top decorative security bar -->
-        <div class="h-1 w-full bg-gradient-to-r from-transparent via-brand-safe to-transparent opacity-50"></div>
+        <div class="h-1 w-full bg-gradient-to-r from-transparent via-brand-safe to-transparent opacity-50 flex-shrink-0"></div>
         
-        <div class="p-8 max-w-5xl mx-auto h-full pb-20">
+        <div class="p-4 md:p-8 max-w-5xl mx-auto h-full pb-20 w-full">
             
-            <div id="toast" class="fixed top-6 right-6 px-6 py-4 rounded-xl shadow-2xl transform transition-all duration-300 translate-x-[150%] z-50 flex items-center gap-4 glass-panel border-l-4 border-l-brand-safe">
+            <div id="toast" class="fixed top-20 md:top-6 right-4 md:right-6 px-6 py-4 rounded-xl shadow-2xl transform transition-all duration-300 translate-x-[150%] z-50 flex items-center gap-4 glass-panel border-l-4 border-l-brand-safe max-w-[90vw] md:max-w-md">
                 <i id="toast-icon" class="fas fa-shield-check text-brand-safe text-xl"></i>
                 <span id="toast-msg" class="text-sm font-medium">System secured.</span>
             </div>
 
-            <section id="sec-dashboard" class="animate-fade-in h-full flex flex-col justify-center">
+            <section id="sec-dashboard" class="animate-fade-in h-full flex flex-col justify-center py-8">
                 <div class="text-center mb-12 animate-float">
                     <div class="inline-block p-5 rounded-full bg-brand-safe/10 border border-brand-safe/30 mb-6 relative overflow-hidden">
                         <div class="absolute inset-0 bg-brand-safe/20 animate-pulse"></div>
@@ -290,7 +311,7 @@
                 </div>
             </section>
 
-            <section id="sec-safephrase" class="hidden-section">
+            <section id="sec-safephrase" class="hidden-section pt-4">
                 <div class="mb-8 border-b border-white/10 pb-6">
                     <div class="flex items-center gap-3 mb-2">
                         <i class="fas fa-key text-brand-safe text-2xl"></i>
@@ -299,38 +320,38 @@
                     <p class="text-white/60 text-sm">Generate a cryptographically secure, high-entropy emergency word sequence to verify family members over the phone.</p>
                 </div>
 
-                <div class="glass-panel tech-border p-10 rounded-2xl mb-6 text-center bg-gradient-to-b from-black/40 to-brand-dark/80 relative overflow-hidden">
+                <div class="glass-panel tech-border p-6 md:p-10 rounded-2xl mb-6 text-center bg-gradient-to-b from-black/40 to-brand-dark/80 relative overflow-hidden">
                     <div class="absolute top-0 left-0 w-full h-[2px] bg-brand-safe shadow-[0_0_10px_#10b981]"></div>
                     
                     <div class="text-[10px] text-white/50 mb-4 font-bold tracking-widest uppercase">Your unique verification key</div>
                     
-                    <div id="sp-display" class="text-4xl md:text-5xl font-mono font-bold text-white mb-8 tracking-wide py-6 px-4 bg-black/40 rounded-xl border border-white/5 shadow-inner break-words">
+                    <div id="sp-display" class="text-2xl sm:text-4xl md:text-5xl font-mono font-bold text-white mb-8 tracking-wide py-6 px-4 bg-black/40 rounded-xl border border-white/5 shadow-inner break-words">
                         AWAITING GENERATION...
                     </div>
                     
-                    <div class="flex flex-col md:flex-row items-center justify-center gap-8 mb-8">
-                        <div class="text-center">
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8 mb-8">
+                        <div class="text-center w-full md:w-auto">
                             <div class="text-[10px] text-white/50 mb-1 font-bold tracking-wider">SHANNON ENTROPY</div>
                             <div id="sp-entropy" class="text-2xl font-bold data-value text-brand-accent">0 <span class="text-sm text-white/40">bits</span></div>
                         </div>
                         <div class="hidden md:block w-px h-10 bg-white/10"></div>
-                        <div class="text-center">
+                        <div class="text-center w-full md:w-auto">
                             <div class="text-[10px] text-white/50 mb-1 font-bold tracking-wider">CRYPTOGRAPHIC RATING</div>
-                            <div id="sp-rating" class="text-lg font-bold tracking-widest px-3 py-1 rounded bg-black/50 border border-white/10">UNKNOWN</div>
+                            <div id="sp-rating" class="text-sm md:text-lg font-bold tracking-widest px-3 py-1 rounded bg-black/50 border border-white/10">UNKNOWN</div>
                         </div>
                     </div>
 
-                    <button onclick="generateSafePhrase()" class="bg-brand-safe hover:bg-emerald-400 text-black font-bold py-4 px-8 rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.4)] flex items-center justify-center gap-3 mx-auto">
+                    <button onclick="generateSafePhrase()" class="w-full md:w-auto bg-brand-safe hover:bg-emerald-400 text-black font-bold py-4 px-8 rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.4)] flex items-center justify-center gap-3 mx-auto">
                         <i class="fas fa-rotate"></i> GENERATE NEW SECURE PHRASE
                     </button>
                 </div>
                 <div class="bg-blue-900/20 border border-blue-500/30 p-4 rounded-xl text-sm text-blue-200 flex items-start gap-3">
-                    <i class="fas fa-info-circle mt-1 text-blue-400"></i>
+                    <i class="fas fa-info-circle mt-1 text-blue-400 flex-shrink-0"></i>
                     <p><strong>Rule of Engagement:</strong> Memorize this phrase. If an unknown number claims to be a family member in an emergency, ask them: "What is our SafePhrase?" If they cannot answer, hang up.</p>
                 </div>
             </section>
 
-            <section id="sec-voiceseal" class="hidden-section">
+            <section id="sec-voiceseal" class="hidden-section pt-4">
                 <div class="mb-8 border-b border-white/10 pb-6">
                     <div class="flex items-center gap-3 mb-2">
                         <i class="fas fa-fingerprint text-brand-safe text-2xl"></i>
@@ -339,7 +360,7 @@
                     <p class="text-white/60 text-sm">Upload a trusted voice sample. The DSP engine extracts a mathematical vocal tract fingerprint (MFCC) to verify identity later.</p>
                 </div>
 
-                <div class="glass-panel tech-border p-8 rounded-2xl mb-6">
+                <div class="glass-panel tech-border p-6 md:p-8 rounded-2xl mb-6">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div>
                             <label class="block text-xs font-bold tracking-widest mb-2 text-white/80 uppercase">Target Identity Profile</label>
@@ -373,7 +394,7 @@
                 </div>
             </section>
 
-            <section id="sec-verifyme" class="hidden-section">
+            <section id="sec-verifyme" class="hidden-section pt-4">
                 <div class="mb-8 border-b border-white/10 pb-6">
                     <div class="flex items-center gap-3 mb-2">
                         <i class="fas fa-user-check text-brand-safe text-2xl"></i>
@@ -382,7 +403,7 @@
                     <p class="text-white/60 text-sm">Generates non-OSINT (un-scrapeable) identity challenge questions. Scammers using AI clones or stolen social data cannot answer these.</p>
                 </div>
 
-                <div class="glass-panel tech-border p-8 rounded-2xl mb-6 bg-gradient-to-br from-black/40 to-brand-dark">
+                <div class="glass-panel tech-border p-6 md:p-8 rounded-2xl mb-6 bg-gradient-to-br from-black/40 to-brand-dark">
                     <button onclick="generateVerifyMe()" class="mb-8 w-full bg-brand-safe/10 hover:bg-brand-safe/20 text-brand-safe border border-brand-safe/50 font-bold py-4 px-4 rounded-xl transition-all flex items-center justify-center gap-3">
                         <i class="fas fa-shuffle"></i> GENERATE NEW CHALLENGE SET
                     </button>
@@ -396,7 +417,7 @@
                 </div>
             </section>
 
-            <section id="sec-trustedcircle" class="hidden-section">
+            <section id="sec-trustedcircle" class="hidden-section pt-4">
                 <div class="mb-8 border-b border-white/10 pb-6">
                     <div class="flex items-center gap-3 mb-2">
                         <i class="fas fa-users-shield text-brand-safe text-2xl"></i>
@@ -405,8 +426,8 @@
                     <p class="text-white/60 text-sm">Secure vault for verified family and emergency contacts. These bypass security filters.</p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="md:col-span-1 glass-panel tech-border p-6 rounded-2xl h-fit">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-1 glass-panel tech-border p-6 rounded-2xl h-fit">
                         <h3 class="text-xs font-bold tracking-widest mb-4 text-white/50 border-b border-white/10 pb-2">ADD SECURE CONTACT</h3>
                         
                         <div class="space-y-4">
@@ -428,7 +449,7 @@
                         </div>
                     </div>
 
-                    <div class="md:col-span-2 glass-panel p-6 rounded-2xl bg-black/20 border border-white/5">
+                    <div class="lg:col-span-2 glass-panel p-6 rounded-2xl bg-black/20 border border-white/5">
                         <h3 class="text-xs font-bold tracking-widest mb-4 text-white/50 border-b border-white/10 pb-2">SECURE VAULT LEDGER</h3>
                         <div id="tc-list" class="space-y-3">
                             <!-- Dynamic Contacts -->
@@ -438,7 +459,7 @@
                 </div>
             </section>
 
-            <section id="sec-scamblock" class="hidden-section">
+            <section id="sec-scamblock" class="hidden-section pt-4">
                 <div class="mb-8 border-b border-white/10 pb-6">
                     <div class="flex items-center gap-3 mb-2">
                         <i class="fas fa-ban text-red-500 text-2xl"></i>
@@ -447,7 +468,7 @@
                     <p class="text-white/60 text-sm">Instantly add hostile numbers to the persistent blacklist network.</p>
                 </div>
 
-                <div class="glass-panel border-t-4 border-t-red-500 p-8 rounded-2xl mb-8 bg-gradient-to-b from-red-900/10 to-transparent">
+                <div class="glass-panel border-t-4 border-t-red-500 p-6 md:p-8 rounded-2xl mb-8 bg-gradient-to-b from-red-900/10 to-transparent">
                     <div class="flex flex-col md:flex-row gap-4 items-end">
                         <div class="flex-1 w-full">
                             <label class="block text-[10px] text-white/50 mb-1 font-bold tracking-widest">HOSTILE NUMBER</label>
@@ -477,7 +498,7 @@
                 </div>
             </section>
 
-            <section id="sec-panicshield" class="hidden-section">
+            <section id="sec-panicshield" class="hidden-section pt-4">
                 <div class="mb-8 border-b border-white/10 pb-6">
                     <div class="flex items-center gap-3 mb-2">
                         <i class="fas fa-truck-medical text-yellow-500 text-2xl"></i>
@@ -486,20 +507,20 @@
                     <p class="text-white/60 text-sm">Emergency operational playbooks. Follow these exact steps if you are currently under a social engineering attack.</p>
                 </div>
 
-                <div class="glass-panel tech-border p-8 rounded-2xl bg-gradient-to-br from-black/40 to-[#001030]">
+                <div class="glass-panel tech-border p-6 md:p-8 rounded-2xl bg-gradient-to-br from-black/40 to-[#001030]">
                     <div class="mb-8">
                         <label class="block text-xs font-bold tracking-widest mb-3 text-white/80 uppercase">SELECT ACTIVE THREAT PROFILE</label>
-                        <div class="flex gap-2 p-1 bg-black/40 rounded-xl border border-white/10 w-fit">
+                        <div class="flex flex-col sm:flex-row gap-2 p-1 bg-black/40 rounded-xl border border-white/10 w-full md:w-fit">
                             <button onclick="getPanicShield('general')" id="btn-threat-general" class="threat-btn px-6 py-2 rounded-lg text-sm font-bold bg-white/10 text-white transition-all">General Attack</button>
                             <button onclick="getPanicShield('ai_clone')" id="btn-threat-ai" class="threat-btn px-6 py-2 rounded-lg text-sm font-bold text-white/50 hover:text-white transition-all">AI Clone Panic</button>
                             <button onclick="getPanicShield('arrest_scam')" id="btn-threat-arrest" class="threat-btn px-6 py-2 rounded-lg text-sm font-bold text-white/50 hover:text-white transition-all">Fake Arrest</button>
                         </div>
                     </div>
 
-                    <div class="bg-black/60 border border-yellow-500/30 rounded-xl p-6 shadow-inner">
+                    <div class="bg-black/60 border border-yellow-500/30 rounded-xl p-4 md:p-6 shadow-inner">
                         <div class="flex items-center gap-3 mb-6 border-b border-white/10 pb-4">
-                            <div class="w-3 h-3 rounded-full bg-yellow-500 animate-pulse"></div>
-                            <h3 id="ps-title" class="text-lg font-bold tracking-widest text-yellow-500 uppercase">GENERAL THREAT PLAYBOOK</h3>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500 animate-pulse flex-shrink-0"></div>
+                            <h3 id="ps-title" class="text-sm md:text-lg font-bold tracking-widest text-yellow-500 uppercase">GENERAL THREAT PLAYBOOK</h3>
                         </div>
                         
                         <div id="ps-steps" class="space-y-4">
@@ -513,8 +534,11 @@
     </main>
 
     <script>
-        // API Configuration (Sunday Backend)
-        const API_BASE = window.location.origin + '/api/v1/defense';
+        // Dynamically configures the API route for Local vs Render deployments
+        const API_BASE = (window.location.protocol === 'file:' || window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') 
+            ? 'http://127.0.0.1:8000/api/v1/defense' 
+            : window.location.origin + '/api/v1/defense';
+        
         let SESSION_ID = '';
 
         // Generate UUID
@@ -525,6 +549,14 @@
             });
         }
 
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const sidebar = document.getElementById('mobile-sidebar');
+            const overlay = document.getElementById('mobile-overlay');
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
         // Custom Toast Notification System
         function showToast(msg, isError = false) {
             const toast = document.getElementById('toast');
@@ -532,7 +564,7 @@
             
             document.getElementById('toast-msg').innerText = msg;
             
-            toast.className = `fixed top-6 right-6 px-6 py-4 rounded-xl shadow-2xl transform transition-all duration-300 z-50 flex items-center gap-4 glass-panel border-l-4`;
+            toast.className = `fixed top-20 md:top-6 right-4 md:right-6 px-6 py-4 rounded-xl shadow-2xl transform transition-all duration-300 z-50 flex items-center gap-4 glass-panel border-l-4 max-w-[90vw] md:max-w-md`;
             
             if (isError) {
                 toast.classList.add('border-l-red-500', 'bg-red-900/30');
@@ -555,6 +587,14 @@
             const sec = document.getElementById(`sec-${tabId}`);
             sec.classList.remove('hidden-section');
             sec.classList.add('animate-fade-in');
+
+            // Auto-close mobile menu when a tab is selected
+            if (window.innerWidth < 768) {
+                const sidebar = document.getElementById('mobile-sidebar');
+                if (!sidebar.classList.contains('-translate-x-full')) {
+                    toggleMobileMenu();
+                }
+            }
         }
 
         function updateFileName(inputId, displayId) {
@@ -626,9 +666,9 @@
                 const ratingEl = document.getElementById('sp-rating');
                 ratingEl.innerText = data.strength_rating;
                 if(data.strength_rating === "MILITARY-GRADE") {
-                    ratingEl.className = "text-lg font-bold tracking-widest px-3 py-1 rounded border border-brand-safe text-brand-safe bg-emerald-900/20 shadow-[0_0_10px_rgba(16,185,129,0.3)]";
+                    ratingEl.className = "text-sm md:text-lg font-bold tracking-widest px-3 py-1 rounded border border-brand-safe text-brand-safe bg-emerald-900/20 shadow-[0_0_10px_rgba(16,185,129,0.3)]";
                 } else {
-                    ratingEl.className = "text-lg font-bold tracking-widest px-3 py-1 rounded border border-blue-400 text-blue-400 bg-blue-900/20";
+                    ratingEl.className = "text-sm md:text-lg font-bold tracking-widest px-3 py-1 rounded border border-blue-400 text-blue-400 bg-blue-900/20";
                 }
                 
                 showToast("New Cryptographic SafePhrase Generated.");
@@ -696,7 +736,7 @@
                 
                 data.challenges.forEach((q, index) => {
                     const el = document.createElement('div');
-                    el.className = "p-5 bg-black/40 border border-white/10 rounded-xl flex gap-4 items-start shadow-inner";
+                    el.className = "p-5 bg-black/40 border border-white/10 rounded-xl flex flex-col md:flex-row gap-4 items-start shadow-inner";
                     el.innerHTML = `
                         <div class="w-8 h-8 rounded-full bg-brand-safe/20 text-brand-safe flex items-center justify-center font-bold font-mono text-sm border border-brand-safe/30 shrink-0">
                             0${index + 1}
@@ -734,9 +774,9 @@
                 if(list.innerText.includes('EMPTY')) list.innerHTML = '';
                 
                 list.innerHTML = `
-                    <div class="flex items-center justify-between p-3 bg-white/5 border border-white/10 rounded-lg animate-fade-in">
+                    <div class="flex items-center justify-between p-3 bg-white/5 border border-white/10 rounded-lg animate-fade-in flex-wrap gap-2">
                         <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-full bg-brand-blue flex items-center justify-center text-xs font-bold text-brand-accent border border-brand-accent/30">${name.charAt(0)}</div>
+                            <div class="w-8 h-8 rounded-full bg-brand-blue flex items-center justify-center text-xs font-bold text-brand-accent border border-brand-accent/30 flex-shrink-0">${name.charAt(0)}</div>
                             <div>
                                 <div class="text-sm font-bold">${name}</div>
                                 <div class="text-[10px] text-white/50 font-mono">${phone}</div>
@@ -777,10 +817,10 @@
                 
                 list.innerHTML = `
                     <div class="flex items-center gap-3 p-3 bg-red-900/20 border border-red-500/30 rounded-lg animate-fade-in">
-                        <i class="fas fa-ban text-red-500"></i>
-                        <div>
-                            <div class="text-sm font-mono font-bold text-red-400">${phone}</div>
-                            <div class="text-[10px] text-white/50 uppercase tracking-widest">${threat}</div>
+                        <i class="fas fa-ban text-red-500 flex-shrink-0"></i>
+                        <div class="truncate">
+                            <div class="text-sm font-mono font-bold text-red-400 truncate">${phone}</div>
+                            <div class="text-[10px] text-white/50 uppercase tracking-widest truncate">${threat}</div>
                         </div>
                     </div>
                 ` + list.innerHTML;
@@ -795,10 +835,10 @@
         async function getPanicShield(threatType) {
             // Update Tab UI
             document.querySelectorAll('.threat-btn').forEach(btn => {
-                btn.className = "threat-btn px-6 py-2 rounded-lg text-sm font-bold text-white/50 hover:text-white transition-all";
+                btn.className = "threat-btn px-6 py-2 rounded-lg text-sm font-bold text-white/50 hover:text-white transition-all w-full text-center";
             });
             const activeBtn = event ? event.currentTarget : document.getElementById('btn-threat-general');
-            activeBtn.className = "threat-btn px-6 py-2 rounded-lg text-sm font-bold bg-white/10 text-white transition-all";
+            activeBtn.className = "threat-btn px-6 py-2 rounded-lg text-sm font-bold bg-white/10 text-white transition-all w-full text-center";
 
             try {
                 const res = await fetch(`${API_BASE}/panic-shield?threat=${threatType}`);
@@ -816,7 +856,7 @@
                     
                     stepsContainer.innerHTML += `
                         <div class="flex gap-3 items-start p-3 bg-white/5 rounded-lg border border-white/5">
-                            <i class="fas ${icon} ${iconColor} mt-1"></i>
+                            <i class="fas ${icon} ${iconColor} mt-1 flex-shrink-0"></i>
                             <p class="text-sm ${isCritical ? 'font-bold text-white' : 'text-white/80'}">${step}</p>
                         </div>
                     `;
